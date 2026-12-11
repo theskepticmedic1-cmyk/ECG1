@@ -1,0 +1,198 @@
+index.html
+<!-- ... existing code ... -->
+    body {
+      font-family: 'Heebo', sans-serif;
+      background: radial-gradient(circle at top, #f4f7fa 0%, #e4ebf2 100%);
+      color: #1e293b;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      touch-action: manipulation;
+    }
+
+    .font-mono-digital {
+<!-- ... existing code ... -->
+    /* Physical Dark Gray Softkeys Below Screen */
+    .phys-softkey {
+      background: linear-gradient(180deg, #3f4852 0%, #242a31 100%);
+      border: 1px solid #161a1f;
+      border-radius: 4px;
+      height: 24px;
+      box-shadow:
+        0 2px 0 #14181d,
+        0 3px 4px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .phys-softkey {
+        height: 18px;
+      }
+    }
+    .phys-softkey::after {
+<!-- ... existing code ... -->
+                  <!-- B. Upper Screen: Live ECG Waveform Canvas -->
+                  <div class="relative h-[148px] sm:h-[164px] bg-[#07090c] border-b border-slate-800/90">
+                    <canvas id="ecgCanvas"></canvas>
+
+                    <!-- Top-left Selectable Lead Cursor & Speed overlay -->
+                    <div class="absolute top-1.5 left-2 z-20 flex items-center gap-2">
+                      <button id="leadCursorBox" type="button" title="לחץ על החוגה לבחירת ליד" class="lead-cursor-box px-2.5 py-1 sm:px-2 sm:py-0.5 rounded flex items-center gap-1.5 cursor-pointer">
+                        <span id="leadCursorText" class="text-xs font-mono-digital font-extrabold text-[#22ff44] leading-none">II</span>
+                        <span class="text-[9px] text-amber-300 leading-none">▼</span>
+                      </button>
+                      <span class="text-[10px] font-mono-digital font-bold text-[#22ff44]/90 bg-black/60 px-1 rounded pointer-events-none">25mm/s  10mm/mV</span>
+                      <span id="freezeOverlayBadge" class="hidden text-[10px] font-bold text-amber-300 bg-amber-950/90 border border-amber-500/50 px-1.5 py-0.5 rounded pointer-events-none" dir="rtl">
+                        מוקפא (FREEZE)
+                      </span>
+                    </div>
+
+                    <!-- Corpuls 3 Lead Selection Popup Menu (floats cleanly over grid on mobile) -->
+                    <div id="leadPopupMenu" class="hidden corpuls-lead-popup absolute top-9 left-2 z-40 rounded-lg w-[156px] overflow-hidden">
+                      <div class="bg-[#2b4766] px-2.5 py-1.5 text-[10px] font-bold text-sky-100 flex items-center justify-between border-b border-sky-400/40">
+                        <span>ECG Lead</span>
+                        <span class="text-[9px] text-amber-300" dir="rtl">בחר ליד</span>
+                      </div>
+                      <div id="leadPopupList" class="grid grid-cols-2 gap-1 p-1.5 font-mono-digital text-xs text-slate-200">
+                        <!-- Populated dynamically with I, II, III, aVR, aVL, aVF, V1, V2, V5, V6 -->
+                      </div>
+                    </div>
+
+                    <!-- Optional Pleth Label -->
+<!-- ... existing code ... -->
+                      <div class="flex items-end justify-between mt-0.5">
+                        <div class="flex flex-col text-[9px] font-mono-digital text-slate-500 leading-tight">
+                          <span>120</span>
+                          <span>50</span>
+                        </div>
+                        <div id="vitalHF" class="font-mono-digital text-2xl sm:text-4xl md:text-5xl font-extrabold text-[#39ff14] leading-none tracking-tight">72</div>
+                      </div>
+                    </div>
+
+                    <!-- ROW 1, COL 2: SpO2 -->
+                    <div class="p-2 sm:p-2.5 border-b border-slate-800/90 flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-sky-300">SpO2 <span class="text-[9px] text-slate-400 font-normal">%</span></span>
+                        <div class="w-8 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                          <div id="spo2PerfBar" class="h-full bg-sky-300 w-[85%] transition-all duration-300"></div>
+                        </div>
+                      </div>
+                      <div class="flex items-end justify-between mt-0.5">
+                        <div class="flex flex-col text-[9px] font-mono-digital text-slate-500 leading-tight">
+                          <span>100</span>
+                          <span>90</span>
+                        </div>
+                        <div id="vitalSpO2" class="font-mono-digital text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-none tracking-tight">99</div>
+                      </div>
+                    </div>
+
+                    <!-- ROW 1, COL 3: T1 (Temp) -->
+                    <div class="p-2 sm:p-2.5 border-b border-slate-800/90 flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300">T1 <span class="text-[9px] text-slate-400 font-normal">°C</span></span>
+                      </div>
+                      <div class="flex items-end justify-between mt-0.5">
+                        <div class="flex flex-col text-[9px] font-mono-digital text-slate-500 leading-tight">
+                          <span>39.0</span>
+                          <span>35.0</span>
+                        </div>
+                        <div id="vitalT1" class="font-mono-digital text-xl sm:text-3xl md:text-4xl font-extrabold text-white leading-none tracking-tight">37.0</div>
+                      </div>
+                    </div>
+
+                    <!-- ROW 2, COL 1: AF (Resp Rate) -->
+                    <div class="p-2 sm:p-2.5 flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300">AF <span class="text-[9px] text-slate-400 font-normal">1/min</span></span>
+                      </div>
+                      <div class="flex items-end justify-between mt-0.5">
+                        <div class="flex flex-col text-[9px] font-mono-digital text-slate-500 leading-tight">
+                          <span>30</span>
+                          <span>8</span>
+                        </div>
+                        <div id="vitalAF" class="font-mono-digital text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-none tracking-tight">14</div>
+                      </div>
+                    </div>
+
+                    <!-- ROW 2, COL 2: NIBD (NIBP) -->
+                    <div class="p-2 sm:p-2.5 flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-[#e88b96]">NIBD</span>
+                        <span class="text-[9px] font-mono-digital text-[#e88b96]/80">mmHg</span>
+                      </div>
+                      <div class="text-center mt-0.5">
+                        <div id="vitalNIBD" class="font-mono-digital text-base sm:text-2xl font-extrabold text-[#e88b96] leading-tight tracking-tight">123/83</div>
+                        <div id="vitalMAP" class="font-mono-digital text-[11px] sm:text-xs font-bold text-[#e88b96]/85 leading-none mt-0.5">(96)</div>
+                      </div>
+                    </div>
+
+                    <!-- ROW 2, COL 3: CO2 (EtCO2) -->
+                    <div class="p-2 sm:p-2.5 flex flex-col justify-between">
+                      <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300">CO2 <span class="text-[9px] text-slate-400 font-normal">mmHg</span></span>
+                      </div>
+                      <div class="flex items-end justify-between mt-0.5">
+                        <div class="flex flex-col text-[9px] font-mono-digital text-slate-500 leading-tight">
+                          <span>50</span>
+                          <span>25</span>
+                        </div>
+                        <div id="vitalCO2" class="font-mono-digital text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-none tracking-tight">37</div>
+                      </div>
+                    </div>
+<!-- ... existing code ... -->
+            <!-- RIGHT COLUMN: AUTHENTIC CORPULS 3 HARDWARE CONTROL PANEL -->
+            <div class="w-full md:w-[138px] shrink-0 flex flex-row flex-wrap md:flex-col md:flex-nowrap items-center justify-around md:justify-between gap-2.5 pt-2 md:pt-0 border-t md:border-t-0 md:border-l border-slate-300/70 md:pl-2.5">
+
+              <!-- Top: Green Power Button + 2 Status LEDs -->
+              <div class="hidden sm:flex items-center gap-2 self-center md:self-end">
+<!-- ... existing code ... -->
+              <!-- Signature Large White/Silver Jog Dial (Authentic Corpuls 3 Rotary Push Knob) -->
+              <div class="flex flex-col items-center gap-1" title="סובב (גלגלת עכבר או חצים) ולחץ לבחירת ליד">
+                <div class="flex items-center gap-1.5">
+                  <button id="jogRotateUp" type="button" title="סובב מעלה" class="jog-arrow-btn w-7 h-9 sm:w-5 sm:h-7 rounded-md flex items-center justify-center text-xs sm:text-[10px] font-bold cursor-pointer">▲</button>
+                  <button id="hwJogDial" type="button" title="לחץ לפתיחת/אישור בחירת ליד • סובב בגלגלת העכבר" class="jog-dial-outer w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full p-2 flex items-center justify-center cursor-pointer group">
+                    <div class="jog-dial-inner w-full h-full rounded-full flex flex-col items-center justify-center">
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-300/80 shadow-inner mb-0.5"></span>
+                      <span id="jogDialStatusText" class="text-[8px] font-extrabold text-slate-500 group-hover:text-sky-700 transition-colors">LEAD</span>
+                    </div>
+                  </button>
+                  <button id="jogRotateDown" type="button" title="סובב מטה" class="jog-arrow-btn w-7 h-9 sm:w-5 sm:h-7 rounded-md flex items-center justify-center text-xs sm:text-[10px] font-bold cursor-pointer">▼</button>
+                </div>
+                <span class="text-[9px] font-bold text-slate-500" dir="rtl">סובב ולחץ לבחירת ליד</span>
+              </div>
+<!-- ... existing code ... -->
+        item.className = `lead-menu-item px-2.5 py-1.5 sm:px-2 sm:py-1 rounded text-left flex items-center justify-between cursor-pointer ${
+          isHighlighted ? 'highlighted' : 'hover:bg-slate-700/80 text-slate-200'
+        }`;
+<!-- ... existing code ... -->
+      // Close lead menu when tapping outside on mobile/desktop
+      document.addEventListener('click', (e) => {
+        if (!state.leadMenuOpen) return;
+        const menu = document.getElementById('leadPopupMenu');
+        const cursor = document.getElementById('leadCursorBox');
+        const dial = document.getElementById('hwJogDial');
+        const up = document.getElementById('jogRotateUp');
+        const down = document.getElementById('jogRotateDown');
+        const sk4 = document.getElementById('physSk4');
+        const lbl4 = document.getElementById('skLabel4');
+        if (!menu.contains(e.target) && !cursor.contains(e.target) && !dial.contains(e.target) &&
+            !up.contains(e.target) && !down.contains(e.target) && !sk4.contains(e.target) && !lbl4.contains(e.target)) {
+          closeLeadMenu();
+        }
+      });
+
+      document.getElementById('btnNextQuestion').addEventListener('click', startNextQuizQuestion);
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 200));
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>
